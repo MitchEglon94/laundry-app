@@ -4,26 +4,32 @@ import { guestList } from '@/lib/guestList'
 const GuestListTile = ({styles}) => {
   return (
        <div className={styles}>
-               <div className="absolute inset-0 rounded-lg bg-white max-lg:rounded-t-4xl lg:rounded-tl-4xl dark:bg-gray-800" />
-               <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-lg)+1px)] max-lg:rounded-t-[calc(2rem+1px)] lg:rounded-tl-[calc(2rem+1px)]">
+               <div className="absolute inset-0 rounded-lg bg-white drop-shadow-lg" />
+               <div className="relative flex h-full flex-col overflow-hidden ">
               
                
-                 <div className="p-10 pt-4">
-                   <h3 className="text-sm/4 font-semibold text-indigo-600 dark:text-indigo-400">Guest List</h3>
-                  {guestList.map((guest) => 
-                    <div className='text-white flex gap-4 justify-between'>
-                        <h3>{guest.name}</h3>
-                        <p>{guest.cabin}</p>
-                        <p>{guest.status}</p>
+                 <div  className="lg:p-10 lg:pt-4 flex flex-col gap-4 p-4">
+                   <h3 className="text-sm/4 font-semibold text-cyan-600 ">Guest List - Onboard</h3>
+                
+   
+
+                {guestList.map((guest) => 
+
+                    <div className='flex drop-shadow-lg bg-white p-4 gap-4 rounded-b-md justify-between items-center font-semibold text-sm'>
+                        <div className='flex gap-4'>
+                        <p className='flex-1 text-start text-nowrap'>{guest.name}</p>
+                        <p className='flex-1 text-start text-nowrap'>{guest.cabin}</p>
+                        <p className='flex-1 text-start text-nowrap'>{guest.status}</p>
+</div>
+                         <div className='p-1 px-2 bg-cyan-600 text-white rounded-md '>more</div>
                     </div>
                 )}
-   
                  
                
    
                  </div>
                </div>
-               <div className="pointer-events-none absolute inset-0 rounded-lg shadow-sm outline outline-black/5 max-lg:rounded-t-4xl lg:rounded-tl-4xl dark:outline-white/15" />
+              
              </div>
   )
 }
