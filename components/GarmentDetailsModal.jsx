@@ -18,25 +18,30 @@ export default function GarmentDetailsModal({ garment, open, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="garment-title"
-      className="fixed inset-0 z-50 flex items-center justify-center"
+      className="fixed inset-0 z-50 flex items-center justify-center px-4"
     >
       {/* overlay */}
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40 " onClick={onClose} />
 
       {/* modal */}
       <div className="relative z-10 w-full max-w-lg rounded-xl bg-white p-6 shadow-xl ">
-        <div className="flex items-start justify-between gap-4">
-          <h2 id="garment-title" className="text-xl font-semibold">
-            {garment.name}
-          </h2>
-          <button
+        <div className="flex flex-col sm:flex-row  items-start justify-between gap-4">
+                 {/* <button
             onClick={onClose}
-            className="rounded-md bg-gray-100 px-2 py-1 text-sm hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700"
+            className="rounded-md  px-2 py-1 text-sm align-end  "
             aria-label="Close"
           >
             ✕
-          </button>
-        </div>
+          </button> */}
+             <img src="https://www.nomadfoods.com/wp-content/uploads/2018/08/placeholder-1-e1533569576673.png" alt="" className="w-1/2" />
+
+             <div className="flex flex-col justify-center">
+          <h2 id="garment-title" className="text-xl font-semibold">
+            {garment.name}
+          </h2>
+         
+     
+       
 
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
           <div className="text-gray-500">Brand</div>
@@ -57,7 +62,8 @@ export default function GarmentDetailsModal({ garment, open, onClose }) {
             {garment.notes}
           </div>
         )}
-
+        </div>
+</div>
         <div className="mt-6 flex justify-end gap-2">
           <button
             onClick={onClose}
